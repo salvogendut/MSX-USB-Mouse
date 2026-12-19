@@ -8,6 +8,8 @@ puerto de joystick del MSX. Proyecto de KiCad 10 en
 Estado: **v1.0, sin fabricar.** ERC y DRC sin errores ni advertencias (DRC con
 paridad contra el esquematico).
 
+Hay una caja para imprimir en 3D: [caja.md](caja.md).
+
 | Arriba | Abajo |
 |---|---|
 | ![arriba](../hardware/carrier/renders/iso-arriba.png) | ![abajo](../hardware/carrier/renders/iso-abajo.png) |
@@ -32,7 +34,8 @@ Cara del DE-9 y lado del USB-A:
 | `fab/*-bom.csv`, `fab/*-pos.csv` | Lista de materiales y posiciones (para armado) |
 | `fab/*-esquematico.pdf` | Esquematico |
 | `fab/msx-usb-mouse-carrier.step` | Placa armada en STEP (para una caja) |
-| `renders/` | Renders 3D |
+| `renders/` | Renders 3D (los `caja-*` son de la caja) |
+| `caja/` | Caja imprimible: STL de las dos piezas y STEP ([caja.md](caja.md)) |
 | `tools/` | Los scripts que generan todo lo anterior |
 
 ## Circuito
@@ -129,6 +132,8 @@ Todo sale de los scripts de `tools/` (KiCad 10 y FreeCAD, ambos flatpak):
 cd hardware/carrier
 tools/fabricar.sh                # todo
 tools/fabricar.sh --sin-modelo   # sin rehacer el modelo 3D del modulo (FreeCAD)
+tools/fabricar.sh --sin-caja     # sin rehacer la caja
+tools/caja.sh                    # solo la caja y sus renders
 ```
 
 | Script | Que hace |
@@ -138,6 +143,7 @@ tools/fabricar.sh --sin-modelo   # sin rehacer el modelo 3D del modulo (FreeCAD)
 | `tools/esquematico.py` | Simbolo, tablas de bibliotecas y esquematico |
 | `tools/placa.py` | Placa: ubicacion, contorno, ruteo, planos, serigrafia (Python de KiCad) |
 | `tools/fabricar.sh` | Corre todo, mas ERC/DRC, gerbers, taladros, BOM, posiciones, PDF, STEP y renders |
+| `tools/caja.py`, `tools/caja.sh`, `tools/render_caja.py` | Caja imprimible y sus renders ([caja.md](caja.md)) |
 
 **Ojo:** `placa.py` rehace la placa desde cero. Si se edita la placa a mano en
 KiCad, no volver a correrlo (o pasar los cambios al script).

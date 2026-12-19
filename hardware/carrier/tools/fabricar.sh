@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Regenera todo lo de la placa base, desde hardware/carrier:
 #   modelo 3D del modulo, huella, esquematico, placa, ERC/DRC, gerbers,
-#   taladros, BOM, posiciones, PDF del esquematico, STEP y renders.
+#   taladros, BOM, posiciones, PDF del esquematico, STEP, caja y renders.
 #
 # Requiere KiCad 10 (flatpak org.kicad.kicad) y FreeCAD (flatpak
-# org.freecad.FreeCAD, solo para el modelo 3D del modulo; con --sin-modelo
-# se usa el que ya esta en lib/3d).
+# org.freecad.FreeCAD, para el modelo 3D del modulo y la caja; con
+# --sin-modelo se usa el modelo que ya esta en lib/3d, y con --sin-caja no se
+# rehace la caja; la caja sola se rehace con tools/caja.sh).
 #
-#   tools/fabricar.sh [--sin-modelo] [--sin-renders]
+#   tools/fabricar.sh [--sin-modelo] [--sin-caja] [--sin-renders]
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -16,20 +17,22 @@ P=msx-usb-mouse-carrier
 KCLI=(flatpak run --command=kicad-cli org.kicad.kicad)
 KPY=(flatpak run --command=python3 org.kicad.kicad)
 
-modelo=1; renders=1
+modelo=1; caja=1; renders=1
 for a in "$@"; do
     case "$a" in
         --sin-modelo) modelo=0 ;;
+        --sin-caja) caja=0 ;;
         --sin-renders) renders=0 ;;
         *) echo "opcion desconocida: $a" >&2; exit 2 ;;
     esac
 done
 
 mkdir -p build fab/gerbers renders
+FCMD=(flatpak run --command=FreeCADCmd org.freecad.FreeCAD)
 
 if [ "$modelo" = 1 ]; then
     echo "== modelo 3D del modulo"
-    flatpak run --command=FreeCADCmd org.freecad.FreeCAD -c \
+    "${FCMD[@]}" -c \
         "import os; os.chdir('$AQUI'); exec(open('tools/modelo_rp2350_usb_a.py').read())" \
         2>&1 | grep '^ok' || { echo "fallo el modelo 3D" >&2; exit 1; }
 fi
@@ -85,4 +88,8 @@ if [ "$renders" = 1 ]; then
     r lado-usb-a --side front --zoom 1.6
 fi
 
-echo "listo: fab/ y renders/"
+if [ "$caja" = 1 ]; then
+    if [ "$renders" = 1 ]; then tools/caja.sh; else tools/caja.sh --sin-renders; fi
+fi
+
+echo "listo: fab/, caja/ y renders/"

@@ -55,6 +55,19 @@ Mas renders: [desde arriba](hardware/carrier/renders/arriba.png),
 [cara del DE-9](hardware/carrier/renders/cara-db9.png),
 [lado del USB-A](hardware/carrier/renders/lado-usb-a.png).
 
+Caja para imprimir en 3D, de dos piezas con cuatro tornillos M3: STL en
+[`hardware/carrier/caja/`](hardware/carrier/caja/), detalles en
+[docs/caja.md](docs/caja.md). Todavia sin imprimir.
+
+| Caja | Por dentro |
+|---|---|
+| ![caja cerrada](hardware/carrier/renders/caja-cerrada.png) | ![caja con la tapa transparente](hardware/carrier/renders/caja-transparente.png) |
+
+Mas renders de la caja: [despiece](hardware/carrier/renders/caja-explotada.png),
+[frente](hardware/carrier/renders/caja-frente.png),
+[fondo](hardware/carrier/renders/caja-abajo.png),
+[lado del USB-A](hardware/carrier/renders/caja-usb-a.png).
+
 ## Documentos
 
 - [docs/placa-rp2350-usb-a.md](docs/placa-rp2350-usb-a.md) — lo que se sabe de la placa y lo que falta verificar
@@ -62,6 +75,7 @@ Mas renders: [desde arriba](hardware/carrier/renders/arriba.png),
 - [docs/plan.md](docs/plan.md) — pasos de la investigacion y preguntas abiertas
 - [docs/firmware.md](docs/firmware.md) — como compilar y como esta armado el firmware
 - [docs/placa-base.md](docs/placa-base.md) — placa base (KiCad) con el DE-9 en la cara inferior: gerbers, renders, armado
+- [docs/caja.md](docs/caja.md) — caja imprimible para la placa base: STL, impresion, armado
 
 ## Compilar y grabar
 
@@ -147,6 +161,19 @@ More renders: [from above](hardware/carrier/renders/arriba.png),
 [DE-9 face](hardware/carrier/renders/cara-db9.png),
 [USB-A side](hardware/carrier/renders/lado-usb-a.png).
 
+3D-printable case, two parts held by four M3 screws: STL files in
+[`hardware/carrier/caja/`](hardware/carrier/caja/), details in
+[docs/caja.md](docs/caja.md). Not printed yet.
+
+| Case | Inside |
+|---|---|
+| ![closed case](hardware/carrier/renders/caja-cerrada.png) | ![case with a transparent lid](hardware/carrier/renders/caja-transparente.png) |
+
+More case renders: [exploded](hardware/carrier/renders/caja-explotada.png),
+[front](hardware/carrier/renders/caja-frente.png),
+[bottom](hardware/carrier/renders/caja-abajo.png),
+[USB-A side](hardware/carrier/renders/caja-usb-a.png).
+
 ### Documents
 
 The documents are in Spanish.
@@ -156,6 +183,7 @@ The documents are in Spanish.
 - [docs/plan.md](docs/plan.md) — research steps and open questions
 - [docs/firmware.md](docs/firmware.md) — how to build the firmware and how it is put together
 - [docs/placa-base.md](docs/placa-base.md) — carrier board (KiCad) with the DE-9 on the bottom side: gerbers, renders, assembly
+- [docs/caja.md](docs/caja.md) — 3D-printable case for the carrier board: STL files, printing, assembly
 
 ### Build and flash
 
