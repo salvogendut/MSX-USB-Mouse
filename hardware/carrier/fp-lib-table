@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "msx-usb-mouse") (type "KiCad") (uri "${KIPRJMOD}/lib/msx-usb-mouse.pretty") (options "") (descr "MSX-USB-Mouse"))
+)

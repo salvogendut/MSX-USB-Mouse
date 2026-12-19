@@ -1,0 +1,7 @@
+Ref,Val,Package,PosX,PosY,Rot,Side
+"C1","10u","C_0805_2012Metric",94.460000,-100.000000,-90.000000,bottom
+"C2","100n","C_0805_2012Metric",96.700000,-100.000000,-90.000000,bottom
+"D1","B5819W","D_SOD-123",94.460000,-95.300000,90.000000,bottom
+"J1","MSX joystick (DE-9 hembra)","DSUB-9_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm_Housed_MountingHolesOffset9.12mm",105.539999,-90.540000,0.000000,bottom
+"R1","1k","R_0805_2012Metric",103.000000,-112.120000,0.000000,bottom
+"U1","RP2350-USB-A","Waveshare_RP2350-USB-A",100.000000,-110.500000,0.000000,top

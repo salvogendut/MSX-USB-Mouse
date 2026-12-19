@@ -2,3 +2,7 @@ firmware/build/
 *.lst
 *.dsk
 __pycache__/
+hardware/carrier/build/
+*.kicad_prl
+fp-info-cache
+*-backups/

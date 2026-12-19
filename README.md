@@ -41,6 +41,7 @@ Waveshare menciona que para usarla como host podria hacer falta sacar R13
 - [docs/protocolo-mouse-msx.md](docs/protocolo-mouse-msx.md) — puerto de joystick y protocolo del mouse MSX
 - [docs/plan.md](docs/plan.md) — pasos de la investigacion y preguntas abiertas
 - [docs/firmware.md](docs/firmware.md) — como compilar y como esta armado el firmware
+- [docs/placa-base.md](docs/placa-base.md) — placa base (KiCad) con el DE-9 en la cara inferior: gerbers, renders, armado
 
 ## Compilar y grabar
 
