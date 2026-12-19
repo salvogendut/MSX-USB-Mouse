@@ -1,5 +1,7 @@
 # MSX-USB-Mouse
 
+*[English below](#english)*
+
 Adaptador para usar un mouse USB en el puerto de joystick de un MSX, con una
 **Waveshare RP2350-USB-A** (RP2350A).
 
@@ -35,6 +37,24 @@ Waveshare menciona que para usarla como host podria hacer falta sacar R13
    reloj): una maquina PIO o una interrupcion de GPIO sigue los flancos del
    pin 8 y pone el nibble que corresponde en los pines 1-4.
 
+## Placa base
+
+Placa de 2 capas para el modulo, con el DE-9 hembra en la cara inferior para
+enchufar el adaptador directo al puerto del MSX. Proyecto de KiCad 10 en
+[`hardware/carrier/`](hardware/carrier/) y gerbers en
+[`hardware/carrier/fab/`](hardware/carrier/fab/); circuito, lista de
+materiales y armado en [docs/placa-base.md](docs/placa-base.md). Version 1.0,
+todavia sin fabricar.
+
+| Arriba | Abajo |
+|---|---|
+| ![placa base, vista superior](hardware/carrier/renders/iso-arriba.png) | ![placa base, vista inferior](hardware/carrier/renders/iso-abajo.png) |
+
+Mas renders: [desde arriba](hardware/carrier/renders/arriba.png),
+[desde abajo](hardware/carrier/renders/abajo.png),
+[cara del DE-9](hardware/carrier/renders/cara-db9.png),
+[lado del USB-A](hardware/carrier/renders/lado-usb-a.png).
+
 ## Documentos
 
 - [docs/placa-rp2350-usb-a.md](docs/placa-rp2350-usb-a.md) — lo que se sabe de la placa y lo que falta verificar
@@ -64,6 +84,101 @@ BOOT apretado, RESET, y copiar el `.uf2` a la unidad RP2350.
 cursor y dibuja (boton izquierdo) o borra (derecho). Abajo muestra el puerto,
 los bytes crudos X/Y en hex (FF FF = no hay mouse), los botones y la posicion.
 Teclas: ESC sale, C borra, P cambia de puerto, I invierte los ejes, 1-9 color.
+
+```
+cd msx
+C:\workspace\bin\sjasmplus\sjasmplus.exe mousetst.asm
+```
+
+---
+
+## English
+
+Adapter for using a USB mouse on the joystick port of an MSX, with a
+**Waveshare RP2350-USB-A** (RP2350A).
+
+Status: **firmware 0.3**. Version 0.1 was tested on an MSX with the test
+program and works; the movement scaling and the LED (0.2 and 0.3) are flashed
+on the board but still need thorough testing ([docs/firmware.md](docs/firmware.md)).
+
+### Usage
+
+- **Middle button (wheel):** changes the movement scale (1/1, 1/2, 1/3, 1/4;
+  starts at 1/2). A USB mouse has much more resolution than an MSX one, and
+  the scale brings the precision back.
+- **Board LED:** the color shows the scale (red 1/1, green 1/2, blue 1/3,
+  violet 1/4) and it blinks while the mouse is in use. Dim white means no
+  mouse is connected.
+
+### How it works
+
+```
+USB mouse ──> USB-A (PIO-USB host, GP12/GP13) ──> RP2350 ──> MSX joystick port (DE-9)
+                                                     │        GPIO0-5 → pins 1-4, 6, 7 (open-drain)
+                                                     └──────  GPIO6  ← pin 8 (strobe)
+
+Waveshare mentions that using the board as a host might require removing R13
+(1.5 k pull-up on D+). In our test it was not necessary.
+```
+
+1. The RP2350 acts as a **USB host** on the USB-A connector using
+   [Pico-PIO-USB](https://github.com/sekigon-gonnoc/Pico-PIO-USB) + TinyUSB
+   (this is what Waveshare's demo uses).
+2. It accumulates the movement from the mouse's HID reports (boot protocol).
+3. On the MSX side it emulates an **MSX mouse** (nibble protocol with pin 8 as
+   the clock): a PIO state machine or a GPIO interrupt follows the edges of
+   pin 8 and puts the matching nibble on pins 1-4.
+
+### Carrier board
+
+Two-layer board for the module, with the female DE-9 on the bottom side so
+the adapter plugs straight into the MSX port. KiCad 10 project in
+[`hardware/carrier/`](hardware/carrier/) and gerbers in
+[`hardware/carrier/fab/`](hardware/carrier/fab/); circuit, bill of materials
+and assembly in [docs/placa-base.md](docs/placa-base.md). Version 1.0, not
+yet manufactured.
+
+| Top | Bottom |
+|---|---|
+| ![carrier board, top view](hardware/carrier/renders/iso-arriba.png) | ![carrier board, bottom view](hardware/carrier/renders/iso-abajo.png) |
+
+More renders: [from above](hardware/carrier/renders/arriba.png),
+[from below](hardware/carrier/renders/abajo.png),
+[DE-9 face](hardware/carrier/renders/cara-db9.png),
+[USB-A side](hardware/carrier/renders/lado-usb-a.png).
+
+### Documents
+
+The documents are in Spanish.
+
+- [docs/placa-rp2350-usb-a.md](docs/placa-rp2350-usb-a.md) — what is known about the board and what still needs checking
+- [docs/protocolo-mouse-msx.md](docs/protocolo-mouse-msx.md) — the joystick port and the MSX mouse protocol
+- [docs/plan.md](docs/plan.md) — research steps and open questions
+- [docs/firmware.md](docs/firmware.md) — how to build the firmware and how it is put together
+- [docs/placa-base.md](docs/placa-base.md) — carrier board (KiCad) with the DE-9 on the bottom side: gerbers, renders, assembly
+
+### Build and flash
+
+```
+cd firmware
+.\build.ps1
+python grabar.py
+```
+
+pico-sdk 2.3.0 in C (same structure as `MSX-SDF-Pico`), TinyUSB host on top
+of Pico-PIO-USB 0.7.3 (copy in `firmware/lib`). `grabar.py` (needs pyserial)
+reboots the board into BOOTSEL over the USB-C and copies the `.uf2`, without
+touching the buttons. The first time, with firmware older than 0.2, flash it
+by hand: hold BOOT, press RESET, and copy the `.uf2` to the RP2350 drive.
+
+### MSX test program
+
+[msx/mousetst.asm](msx/mousetst.asm) → `MOUSETST.COM`, to run from MSX-DOS
+(MSX1 or MSX2). It switches to SCREEN 2, reads the mouse directly through the
+PSG, moves a cursor and draws (left button) or erases (right button). At the
+bottom it shows the port, the raw X/Y bytes in hex (FF FF = no mouse), the
+buttons and the position. Keys: ESC quits, C clears, P switches port, I
+inverts the axes, 1-9 color.
 
 ```
 cd msx
